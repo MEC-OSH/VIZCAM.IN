@@ -440,14 +440,13 @@ body:has(.vizcam-product-modal[open]){overflow:hidden}
 
 /* VIZCAM brand identity: decorative CCTV recording indicator. No camera stream is implied. */
 .brand-rec{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  flex-shrink:0;padding:7px 9px;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  flex-shrink:0;padding:7px 8px;border-radius:8px;
   background:#15283b;border:1px solid #2e4356;color:#fff;
   font-size:10px;font-weight:800;line-height:1;letter-spacing:.11em;
   box-shadow:0 2px 8px rgba(15,40,65,.12);
 }
 .brand-rec-camera{width:16px;height:16px;flex:none;color:#e5f0fa}
-.brand-rec-label{color:#fff}
 .brand-rec-dot{
   width:9px;height:9px;flex:none;display:block;border-radius:50%;
   background:#f73543;box-shadow:0 0 0 2px rgba(247,53,67,.19),0 0 9px rgba(247,53,67,.65);

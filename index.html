@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' https://www.googletagmanager.com https://cdn-cookieyes.com https://*.cookieyes.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn-cookieyes.com https://*.cookieyes.com; font-src 'self' https://fonts.gstatic.com https://cdn-cookieyes.com data:; img-src 'self' https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com https://cdn-cookieyes.com https://*.cookieyes.com data:; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://cdn-cookieyes.com https://*.cookieyes.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src https://www.google.com https://maps.google.com; form-action 'self'; script-src 'self' https://www.googletagmanager.com https://cdn-cookieyes.com https://*.cookieyes.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn-cookieyes.com https://*.cookieyes.com; font-src 'self' https://fonts.gstatic.com https://cdn-cookieyes.com data:; img-src 'self' https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com https://cdn-cookieyes.com https://*.cookieyes.com data:; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://cdn-cookieyes.com https://*.cookieyes.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Google Analytics 4: initialize denied consent before the Google tag executes. -->
 <script src="js/ga4-init.js?v=20261030-tagfix"></script>
@@ -40,10 +40,10 @@
   <link rel="preload" as="image" type="image/webp" href="assets/vizcam-cctv-camera-types-720.webp" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" data-async-fonts>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=20261210-topbar-right2">
+  <link rel="stylesheet" href="css/styles.css?v=20261210-map1">
   <title>VIZCAM | CCTV Camera Installation & Service in Manjeri, Kerala</title>
   <script type="application/ld+json">{
-    "@context":"https://schema.org","@type":"LocalBusiness","name":"VIZCAM CCTV, Networking and Security Systems","url":"https://www.vizcam.in/","image":"https://www.vizcam.in/assets/vizcam-logo-2026.webp","telephone":"+918943854151","email":"service@vizcam.in","description":"CCTV installation and servicing, networking, access control, automatic gates and smart home automation.","address":{"@type":"PostalAddress","addressLocality":"Manjeri","addressRegion":"Kerala","addressCountry":"IN"},"areaServed":[{"@type":"Place","name":"Manjeri"},{"@type":"Place","name":"Malappuram"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"VIZCAM Services","itemListElement":[{"@type":"OfferCatalog","name":"CCTV Cameras"},{"@type":"OfferCatalog","name":"Networking"},{"@type":"OfferCatalog","name":"Access Control"},{"@type":"OfferCatalog","name":"Automatic Gates"},{"@type":"OfferCatalog","name":"Home Automation"}]}
+    "@context":"https://schema.org","@type":"LocalBusiness","name":"VIZCAM CCTV, Networking and Security Systems","url":"https://www.vizcam.in/","image":"https://www.vizcam.in/assets/vizcam-logo-2026.webp","telephone":"+918943854151","email":"service@vizcam.in","description":"CCTV installation and servicing, networking, access control, automatic gates and smart home automation.","address":{"@type":"PostalAddress","streetAddress":"Payyanad","addressLocality":"Manjeri","addressRegion":"Kerala","postalCode":"676122","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":11.1185768,"longitude":76.1571325},"hasMap":"https://maps.app.goo.gl/xf8uS6eduPsbuixVA?g_st=ac","areaServed":[{"@type":"Place","name":"Manjeri"},{"@type":"Place","name":"Malappuram"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"VIZCAM Services","itemListElement":[{"@type":"OfferCatalog","name":"CCTV Cameras"},{"@type":"OfferCatalog","name":"Networking"},{"@type":"OfferCatalog","name":"Access Control"},{"@type":"OfferCatalog","name":"Automatic Gates"},{"@type":"OfferCatalog","name":"Home Automation"}]}
   }</script>
 </head>
 <body>
@@ -321,7 +321,7 @@
         <div class="contact-details">
           <a href="tel:+918943854151"><span>PHONE / WHATSAPP</span><strong>+91 89438 54151</strong></a>
           <a href="mailto:service@vizcam.in"><span>EMAIL</span><strong>service@vizcam.in</strong></a>
-          <div><span>LOCATION</span><strong>Manjeri, Malappuram, Kerala</strong></div>
+          <div><span>LOCATION</span><strong>VIZCAM TECHNOLOGY, Payyanad, Manjeri, Kerala 676122</strong></div>
         </div>
       </div>
       <div class="enquiry-box"><h3>Request a quotation</h3><p>Tell us a little about your requirement. We'll open WhatsApp with your message ready to send.</p>
@@ -333,6 +333,25 @@
           <button class="btn btn-primary form-submit" type="submit">Continue on WhatsApp <span aria-hidden="true">↗</span></button>
           <small>No information is sent through this website form. You review and send the message in WhatsApp.</small>
         </form>
+      </div>
+    </div>
+    <div class="wrap vizcam-location-map" id="vizcam-location" aria-labelledby="vizcam-map-heading">
+      <div class="vizcam-location-header">
+        <div>
+          <span class="section-kicker">FIND US ON GOOGLE MAPS</span>
+          <h3 id="vizcam-map-heading">Visit VIZCAM TECHNOLOGY</h3>
+          <p>Payyanad, Manjeri, Kerala 676122, India</p>
+        </div>
+        <a class="btn vizcam-map-directions" href="https://maps.app.goo.gl/xf8uS6eduPsbuixVA?g_st=ac" target="_blank" rel="noopener noreferrer" aria-label="Open the exact VIZCAM TECHNOLOGY location in Google Maps">
+          <span aria-hidden="true">📍</span> Open in Google Maps <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="vizcam-map-frame">
+        <iframe title="Google Maps location of VIZCAM TECHNOLOGY in Payyanad, Manjeri"
+          src="https://www.google.com/maps?q=11.1185768%2C76.1571325&amp;z=17&amp;output=embed"
+          width="1100" height="360" style="border:0" loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
       </div>
     </div>
   </section>

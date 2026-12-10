@@ -504,3 +504,39 @@ body:has(.vizcam-product-modal[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .topbar-camera-dot{animation:none;opacity:1}
 }
+
+/* Exact VIZCAM TECHNOLOGY location, mapped from the owner's Google Maps pin. */
+.vizcam-location-map{
+  margin-top:34px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #dce8f2;
+  border-radius:16px;
+  box-shadow:0 14px 36px rgba(20,65,107,.06);
+}
+.vizcam-location-header{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  padding:24px 26px;
+  background:linear-gradient(115deg,#f3f9ff,#fff);
+}
+.vizcam-location-header h3{
+  margin:6px 0;font-size:clamp(1.3rem,2.2vw,1.65rem);
+  color:#163e63;
+}
+.vizcam-location-header p{margin:0;color:#546c82;font-size:.92rem}
+.vizcam-map-directions{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  flex-shrink:0;background:#086fc8;color:#fff;
+  border:1px solid #086fc8;border-radius:10px;
+  min-height:45px;padding:11px 17px;text-align:center;
+  font-size:.88rem;font-weight:800;
+}
+.vizcam-map-directions:hover,.vizcam-map-directions:focus-visible{background:#0656a2;color:#fff}
+.vizcam-map-frame{width:100%;height:360px;background:#e8f0f6;border-top:1px solid #dce8f2}
+.vizcam-map-frame iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:680px){
+  .vizcam-location-map{margin-top:25px;border-radius:13px}
+  .vizcam-location-header{flex-direction:column;align-items:stretch;gap:16px;padding:20px}
+  .vizcam-map-directions{width:100%}
+  .vizcam-map-frame{height:315px}
+}

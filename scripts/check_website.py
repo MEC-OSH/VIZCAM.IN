@@ -128,6 +128,10 @@ check("Disallow: /" not in robots, "robots.txt does not block homepage")
 xml = ET.parse(ROOT/"sitemap.xml")
 ns = {"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
 locs = [n.text for n in xml.findall(".//s:loc",ns)]
+check('id="vizcam-location"' in html, "contact page includes VIZCAM location map")
+check('11.1185768%2C76.1571325' in html, "map pin uses the exact owner-shared coordinates")
+check('maps.app.goo.gl/xf8uS6eduPsbuixVA' in html, "directions link points to the owner-supplied pin")
+check("frame-src https://www.google.com https://maps.google.com" in html, "map iframe is allowed by CSP")
 check(CANONICAL in locs, "sitemap contains canonical homepage")
 check(not any("admin.html" in (u or "") for u in locs), "sitemap excludes admin")
 

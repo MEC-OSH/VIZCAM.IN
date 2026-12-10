@@ -1,0 +1,26 @@
+name: Resolve VIZCAM shared Google Maps pin
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/resolve-vizcam-map.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Resolve owner-provided Google Maps short link
+        shell: python
+        run: |
+          import requests,html,re
+          u='https://maps.app.goo.gl/xf8uS6eduPsbuixVA?g_st=ac'
+          r=requests.get(u,headers={'User-Agent':'Mozilla/5.0'},timeout=28,allow_redirects=True)
+          print('STATUS',r.status_code)
+          print('FINAL_URL',r.url)
+          print('HISTORY',[(x.status_code,x.headers.get('Location','')[:1000]) for x in r.history])
+          for pat in (r'<meta[^>]+property=["\']og:title["\'][^>]+>',r'<meta[^>]+property=["\']og:description["\'][^>]+>'):
+              m=re.search(pat,r.text,re.I)
+              if m: print('META',html.unescape(m.group(0))[:1200])

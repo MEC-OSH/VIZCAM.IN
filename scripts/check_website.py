@@ -132,6 +132,12 @@ check('id="vizcam-location"' in html, "contact page includes VIZCAM location map
 check('11.1185768%2C76.1571325' in html, "map pin uses the exact owner-shared coordinates")
 check('maps.app.goo.gl/xf8uS6eduPsbuixVA' in html, "directions link points to the owner-supplied pin")
 check("frame-src https://www.google.com https://maps.google.com" in html, "map iframe is allowed by CSP")
+check('id="openVizcamLocation"' in html and 'id="vizcamLocationPopup"' in html,
+      "Location quick-action popup is installed beside WhatsApp")
+check('id="vizcamLocationPopupMap"' in html and 'data-src="https://www.google.com/maps?q=11.1185768%2C76.1571325' in html,
+      "Location popup uses owner's exact mapped pin")
+check('js/script.js?v=20261210-location-popup1' in html,
+      "Location popup JavaScript cache version is current")
 check(CANONICAL in locs, "sitemap contains canonical homepage")
 check(not any("admin.html" in (u or "") for u in locs), "sitemap excludes admin")
 

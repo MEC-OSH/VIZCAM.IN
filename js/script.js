@@ -145,6 +145,36 @@
     if(posterSlides.length>1)startPosterTimer();
   }
 
+
+  // Location popup: request the embedded map only when a visitor opens the popup.
+  const locationButton=document.getElementById('openVizcamLocation');
+  const locationPopup=document.getElementById('vizcamLocationPopup');
+  const locationClose=document.getElementById('closeVizcamLocation');
+  const locationFrame=document.getElementById('vizcamLocationPopupMap');
+  if(locationButton&&locationPopup&&locationClose&&locationFrame){
+    locationButton.addEventListener('click',function(){
+      if(!locationFrame.getAttribute('src')){
+        locationFrame.setAttribute('src',locationFrame.getAttribute('data-src'));
+      }
+      locationPopup.showModal();
+      locationButton.setAttribute('aria-expanded','true');
+      locationClose.focus();
+    });
+    locationClose.addEventListener('click',function(){locationPopup.close()});
+    locationPopup.addEventListener('click',function(event){
+      // Clicking outside the dialog content, in its backdrop area, closes the popup.
+      if(event.target===locationPopup){
+        const bounds=locationPopup.getBoundingClientRect();
+        if(event.clientX<bounds.left||event.clientX>bounds.right||
+           event.clientY<bounds.top||event.clientY>bounds.bottom)locationPopup.close();
+      }
+    });
+    locationPopup.addEventListener('close',function(){
+      locationButton.setAttribute('aria-expanded','false');
+      locationButton.focus();
+    });
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();

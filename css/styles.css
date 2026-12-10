@@ -540,3 +540,85 @@ body:has(.vizcam-product-modal[open]){overflow:hidden}
   .vizcam-map-directions{width:100%}
   .vizcam-map-frame{height:315px}
 }
+
+/* Quick-action buttons: Location is adjacent to the existing WhatsApp shortcut. */
+.vizcam-floating-actions{
+  position:fixed;right:23px;bottom:23px;z-index:45;
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;
+  max-width:calc(100vw - 24px);
+}
+.vizcam-floating-actions .floating-whatsapp{
+  position:static;right:auto;bottom:auto;z-index:auto;
+  margin:0;flex-shrink:0;
+}
+.floating-location{
+  border:1px solid #b7d5ee;background:#fff;color:#10598f;
+  border-radius:30px;min-height:48px;padding:11px 15px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-size:.87rem;font-weight:800;line-height:1.3;
+  box-shadow:0 8px 24px rgba(12,47,82,.15);
+  flex-shrink:0;cursor:pointer;
+}
+.floating-location:hover,.floating-location:focus-visible{background:#edf6ff;color:#074f8d}
+.floating-location svg{width:19px;height:19px;flex-shrink:0}
+.vizcam-location-dialog{
+  border:0;border-radius:18px;padding:0;
+  width:min(540px,calc(100% - 24px));max-width:calc(100% - 24px);
+  max-height:min(90dvh,750px);overflow:auto;
+  margin:auto;background:#fff;color:#1b3247;
+  box-shadow:0 26px 75px rgba(3,28,51,.32);
+}
+.vizcam-location-dialog::backdrop{background:rgba(9,26,43,.65)}
+.vizcam-location-dialog-head{
+  display:flex;justify-content:space-between;align-items:start;gap:15px;
+  padding:21px 23px 15px;
+}
+.vizcam-location-eyebrow{
+  display:block;font-weight:800;font-size:.7rem;
+  color:#0b69b6;letter-spacing:.12em;margin-bottom:6px;
+}
+.vizcam-location-dialog-head h2{
+  font-size:clamp(1.25rem,4vw,1.55rem);
+  margin:0 0 7px;color:#163c5f;
+}
+.vizcam-location-dialog-head p{
+  margin:0;color:#526b80;font-size:.85rem;line-height:1.55;
+}
+.vizcam-location-close{
+  display:grid;place-items:center;flex-shrink:0;
+  width:36px;height:36px;border:0;border-radius:9px;
+  background:#edf3f9;color:#2c4d69;font-size:25px;
+  cursor:pointer;
+}
+.vizcam-location-dialog iframe{
+  display:block;width:100%;height:300px;
+  border:0;background:#e9f2f9;
+}
+.vizcam-location-dialog-actions{padding:16px 22px 22px}
+.vizcam-location-directions{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;border-radius:10px;
+  padding:11px 16px;background:#0969bb;color:#fff;
+  font-weight:800;font-size:.88rem;text-align:center;
+}
+.vizcam-location-directions:hover,.vizcam-location-directions:focus-visible{background:#075595;color:#fff}
+.floating-location:focus-visible,.vizcam-location-close:focus-visible,.vizcam-location-directions:focus-visible{
+  outline:3px solid #edaf3e;outline-offset:3px;
+}
+@media(max-width:580px){
+  .vizcam-floating-actions{right:12px;bottom:15px;gap:8px}
+  .vizcam-floating-actions .floating-whatsapp{
+    right:auto;bottom:auto;
+    padding:11px 13px;font-size:.82rem;
+  }
+  .floating-location{padding:11px 12px;min-height:47px;font-size:.81rem}
+  .floating-location svg{width:17px;height:17px}
+  .vizcam-location-dialog-head{padding:18px 17px 13px}
+  .vizcam-location-dialog iframe{height:260px}
+  .vizcam-location-dialog-actions{padding:14px 16px 17px}
+}
+@media(max-width:350px){
+  .vizcam-floating-actions{right:9px;gap:6px}
+  .vizcam-floating-actions .floating-whatsapp{padding:10px 11px;font-size:.78rem}
+  .floating-location{padding:10px 10px;font-size:.77rem}
+}

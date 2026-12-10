@@ -39,6 +39,28 @@ const {pathToFileURL}=require('node:url');
       ||result.camera.top<result.outer.top-2||result.camera.bottom>result.outer.bottom+2)
     throw Error(width+': indicator not pinned to far-right announcement area: '+JSON.stringify(result));
    if(result.dotAnimation==='none')throw Error(width+': flashing dot animation missing');
+   const location=await page.evaluate(()=>{
+     const button=document.getElementById('openVizcamLocation');
+     const whatsapp=document.querySelector('.vizcam-floating-actions .floating-whatsapp');
+     const popup=document.getElementById('vizcamLocationPopup');
+     const frame=document.getElementById('vizcamLocationPopupMap');
+     const close=document.getElementById('closeVizcamLocation');
+     if(!button||!whatsapp||!popup||!frame||!close)return {error:'Floating location button or dialog incomplete'};
+     const a=button.getBoundingClientRect(),w=whatsapp.getBoundingClientRect();
+     if(!(a.right<w.left))return {error:'Location button is not beside and left of WhatsApp'};
+     button.click();
+     const opened=popup.open;
+     const loaded=frame.getAttribute('src')===frame.getAttribute('data-src');
+     const inner=popup.getBoundingClientRect();
+     const fits=inner.left>=-1&&inner.right<=window.innerWidth+1;
+     close.click();
+     return {opened,loaded,fits,closed:!popup.open,expanded:button.getAttribute('aria-expanded')};
+   });
+   if(location.error||!location.opened||!location.loaded||!location.fits||!location.closed||location.expanded!=='false'){
+     throw Error(width+': Location quick-action popup failed: '+JSON.stringify(location));
+   }
+   console.log('PASS '+width+'px: floating Location beside WhatsApp opens and closes exact Google map dialog.');
+
    console.log('PASS '+width+'px: camera at far right of blue strip; no logo badge; no page overflow. '+JSON.stringify(result.camera));
    await page.close();
   }

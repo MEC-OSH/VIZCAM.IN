@@ -56,7 +56,8 @@ const {pathToFileURL}=require('node:url');
      close.click();
      return {opened,loaded,fits,closed:!popup.open,expanded:button.getAttribute('aria-expanded')};
    });
-   if(location.error||!location.opened||!location.loaded||!location.fits||!location.closed||location.expanded!=='false'){
+   await page.waitForFunction(()=>document.getElementById('openVizcamLocation').getAttribute('aria-expanded')==='false',{timeout:3000});
+   if(location.error||!location.opened||!location.loaded||!location.fits||!location.closed){
      throw Error(width+': Location quick-action popup failed: '+JSON.stringify(location));
    }
    console.log('PASS '+width+'px: floating Location beside WhatsApp opens and closes exact Google map dialog.');
